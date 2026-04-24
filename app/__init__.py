@@ -2,9 +2,14 @@ from flask import Flask
 from flask_cors import CORS
 from .db import db
 
-def create_app():
+def create_app(test_config=None):
     app = Flask(__name__, template_folder="templates", static_folder="static")
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///data.db"
+
+    if test_config is None:
+        app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///data.db"
+    else:
+        app.config.update(test_config)
+
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     app.config["SECRET_KEY"] = "dev-secret-change-this"
 
