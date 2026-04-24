@@ -53,7 +53,7 @@ def api_emergency():
         if dist_to_incident is None:
             continue
         # pick nearest hospital that has bed and can accept
-        hospital_list = find_nearest_available_hospitals(db.session, lat, lon, limit=5)
+        hospital_list = find_nearest_available_hospitals(lat, lon, limit=5)
         assigned_hospital = None
         for (h_dist, hosp) in hospital_list:
             if hosp.available_beds and hosp.available_beds > 0:
