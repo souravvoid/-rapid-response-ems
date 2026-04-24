@@ -144,33 +144,32 @@ User sees:
 
 # 🛠 **Setup Instructions**
 
-## **1️⃣ Create Virtual Environment**
+## **1️⃣ Automated Setup (Recommended)**
 
+You can use the provided setup script to automatically create a virtual environment, install all dependencies, and seed the database.
+
+```bash
+./setup.sh
+```
+
+---
+
+## **2️⃣ Manual Setup**
+
+If you prefer to set up manually, follow these steps:
+
+### **Create Virtual Environment**
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
----
-
-## **2️⃣ Install Dependencies**
-
-### **Flask Essentials**
-
+### **Install Dependencies**
 ```bash
-pip install flask flask_sqlalchemy flask_bcrypt flask_login flask_cors
+pip install -r requirements.txt
 ```
 
-### **Backend Tools**
-
-```bash
-pip install python-dotenv geopy
-```
-
----
-
-## **3️⃣ Initialize Database**
-
+### **Initialize Database**
 ```bash
 python seed.py
 ```
